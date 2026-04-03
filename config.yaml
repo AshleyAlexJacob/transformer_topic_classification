@@ -1,0 +1,34 @@
+dataset:
+  name: "cardiffnlp/tweet_topic_single"
+  config: "tweet_topic_single"
+  data_dir: "data/tweet_topic_single"
+  train_split: "train_coling2022"
+  validation_split: "validation_random"
+  test_split: "test_coling2022"
+  max_train_samples: 2000
+  max_validation_samples: 500
+  max_test_samples: 300
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.0001
+  seed: 42
+  print_every_samples: 10
+
+model:
+  max_length: 48
+  vocab_size: 12000
+  min_freq: 2
+  d_model: 128
+  nhead: 4
+  num_layers: 2
+  ffn_dim: 256
+  dropout: 0.1
+
+paths:
+  checkpoint_path: "artifacts/topic_classifier.pt"
+  confusion_matrix_path: "confusion_matrix.jpeg"
+
+inference:
+  input_file: "sample_inputs.txt"
