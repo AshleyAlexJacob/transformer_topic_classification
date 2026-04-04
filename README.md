@@ -6,6 +6,7 @@ This folder contains follwing files:
 - `attention_demo.py`: a small from-scratch scaled dot-product attention lesson for classroom explanation.
 - `predict/inference.py`: a separate inference script for predicting new tweet topics after training.
 - `config.yaml`: one central file to control dataset, model, training, paths, and inference defaults.
+- `transformer_stages/`: numbered stage files so you can explain the Transformer pipeline step by step.
 
 ## Dataset
 
@@ -46,6 +47,21 @@ The script now reads settings from `config.yaml`, including:
 - model size and tokenizer settings
 - training epochs, batch size, seed, and sample printing frequency
 - checkpoint and confusion-matrix output paths
+
+## Numbered Teaching Stages
+
+The reusable Transformer code is now split into numbered stage files inside `transformer_stages/`:
+
+- `stage_00_utils.py`: seed setup
+- `stage_01_tokenization.py`: regex tokenization
+- `stage_02_vocab.py`: vocabulary building and integer encoding
+- `stage_03_dataset_and_batching.py`: dataset objects, padding, attention masks, and dataloaders
+- `stage_04_positional_encoding.py`: sinusoidal positional encoding
+- `stage_05_model.py`: embedding, encoder, pooling, and classification head
+- `stage_06_training_and_metrics.py`: epoch loop, sample printing, confusion matrix, and per-class accuracy
+- `stage_07_inference.py`: single-text batch creation and prediction
+
+`topic_classifier_lib.py` remains as a thin wrapper, so the training and inference scripts still import cleanly while you teach from the numbered files.
 
 What it does:
 
